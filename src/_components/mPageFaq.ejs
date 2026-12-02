@@ -1,0 +1,65 @@
+<%/* 頁內小問答（服務項目頁、交通頁底部的「大家常問什麼？」） */%>
+<%
+  /*
+   * ⚠️ 用到 _modules/m-faq，使用的頁面樣式表必須引入它。
+   *
+   * 外觀跟 contact 頁的「常見 Q&A」一樣（同一個手風琴模組），
+   * 差別是內容由參數帶進來，給沒有自己一大塊 FAQ 的頁面用。
+   * 學巨平方每頁底下都有一段「預約前，大家常問什麼？」：
+   * 標題用客人會問的問句，搜尋引擎比較容易看懂這頁在回答什麼。
+   *
+   * 參數：
+   *   title  區塊標題
+   *   items  [{ question, body: [段落...], cta?: { label, link } }]
+   *   name   <details name>，同一組手風琴一次只開一題；同頁兩組要不同名
+   *   bg     背景色 class，預設跟 contact 頁一樣
+   */
+  /* 跟其他元件一樣用 typeof 取參數；變數另外命名，避免跟參數同名撞到 */
+  const faqTitle = typeof title !== 'undefined' ? title : '大家常問什麼？';
+  const faqItems = typeof items !== 'undefined' ? items : [];
+  const faqName = typeof name !== 'undefined' ? name : 'page-faq';
+  const faqBg = typeof bg !== 'undefined' ? bg : 'bg-[var(--x15)]';
+-%>
+<section data-aos="fade-in"
+  class="text-[var(--white)] <%= faqBg %> p:pt-[100px] p:pb-[120px] t:pt-[75px] t:pb-[90px] m:pt-[50px] m:pb-[60px] p:px-[60px] t:px-[40px] m:px-[20px]">
+  <%- require('@component/mHeading.ejs')({ center: true, deco: true, title: faqTitle, cls: 'p:mb-[60px] tm:mb-[36px]' }) %>
+
+  <ul data-aos="fade-up"
+    class="m-faq p:max-w-[900px] pt:mx-auto bg-[rgb(0_0_0_/_40%)] border border-solid border-[rgb(255_255_255_/_18%)]">
+    <% faqItems.forEach((item, index) => { -%>
+    <li>
+      <details name="<%= faqName %>">
+        <summary class="flex items-center p:px-[28px] p:py-[24px] t:px-[22px] t:py-[20px] m:px-[16px] m:py-[16px]">
+          <span class="flex-shrink-0 font-bold text-[13px] tracking-[0.1em] text-[var(--xe120)]">Q<%= index + 1 %></span>
+          <i class="flex-shrink-0 w-[18px] h-px bg-[rgb(255_255_255_/_35%)] p:mx-[18px] tm:mx-[12px]"></i>
+          <h3 class="flex-grow font-bold leading-[1.5] p:text-[19px] t:text-[17px] m:text-[15px]"><%= item.question %>
+          </h3>
+          <span class="m-faq-icon p:ml-[20px] tm:ml-[12px]"></span>
+        </summary>
+
+        <div class="p:px-[28px] p:pb-[28px] t:px-[22px] t:pb-[24px] m:px-[16px] m:pb-[20px]">
+          <div class="p:space-y-[10px] tm:space-y-[8px]">
+            <% item.body.forEach((line) => { -%>
+            <p class="leading-[1.9] p:text-[15px] tm:text-[13px] text-[rgb(255_255_255_/_82%)]"><%- line %></p>
+            <% }); -%>
+          </div>
+
+          <% if (item.cta) { -%>
+          <%- require('@component/mBtn.ejs')({
+            label: item.cta.label,
+            link: item.cta.link,
+            style: {
+              main: '--border --long --full-m p:mt-[24px] tm:mt-[20px]'
+            },
+            icon: {
+              name: 'arrow',
+              css: 'w-[18px] h-[18px]'
+            }
+          }) %>
+          <% } -%>
+        </div>
+      </details>
+    </li>
+    <% }); -%>
+  </ul>
+</section>

@@ -131,7 +131,8 @@ module.exports = {
       chunks: ['contact'],
     },
     {
-      title: '交通與環境',
+      /* 學巨平方「地址與交通：民權西路站步行約 7 分鐘」—— 我們只要 3 分鐘，賣點直接寫進 title */
+      title: '地點與交通：民權西路站 4 號出口步行 3 分鐘',
       filename: 'information.html',
       view: 'information',
       path: '/information.html',

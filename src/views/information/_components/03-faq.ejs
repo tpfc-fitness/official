@@ -1,0 +1,8 @@
+<%/* 到店前，大家常問什麼？ */%>
+<%/* 上一段環境導覽是 x15 底色，這段用黑底隔開 */%>
+<%- require('@component/mPageFaq.ejs')({
+  title: '到店前，大家常問什麼？',
+  items: require('_data/information-faq.js'),
+  name: 'information-faq',
+  bg: 'bg-[var(--black)]'
+}) %>

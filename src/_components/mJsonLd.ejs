@@ -170,7 +170,17 @@
     if (isArticleIndex) trail.push(articleIndex);
     else if (isResourceIndex) trail.push(resourceIndex);
     else if (resource) trail.push({ name: resource.name, item: pageUrl });
-    else trail.push({ name: pageTitle, item: pageUrl });
+    else {
+      /*
+       * 一般頁面用導覽列上的短名稱（服務項目、交通與環境），不用 title ——
+       * title 為了搜尋塞了關鍵字（例如「地點與交通：民權西路站 4 號出口步行 3 分鐘」），
+       * 拿來當麵包屑會在搜尋結果被截掉。導覽列沒有這頁（例如隱私權政策）才退回 title。
+       */
+      const pageNav = require('_data/nav.js').find(
+        (item) => item.url && pageUrl === `${siteUrl}/${item.url}`
+      );
+      trail.push({ name: pageNav ? pageNav.label : pageTitle, item: pageUrl });
+    }
 
     graph.push({
       '@type': 'BreadcrumbList',

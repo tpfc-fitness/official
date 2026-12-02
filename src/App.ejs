@@ -197,6 +197,28 @@
     gtag('config', 'G-RTM8FLSD1Z');
 
   </script>
+  <%/*
+    Microsoft Clarity（熱圖與使用者錄影）—— 只裝在免費體驗頁（contact.html）。
+    廣告預算都花在這一頁，要看的是大家在哪一段滑走；
+    其他頁先不裝，資料少才看得完，也少一支外部程式。
+    要加其他頁：把 filename 加進下面的陣列。
+    ⚠️ 加了頁面或換了服務，隱私權政策（views/privacy）與 docs/tracking.md 要一起改。
+  */%>
+  <% if (['contact.html'].includes(htmlWebpackPlugin.options.filename)) { -%>
+  <script>
+    (function(c, l, a, r, i, t, y) {
+      c[a] = c[a] || function() {
+        (c[a].q = c[a].q || []).push(arguments)
+      };
+      t = l.createElement(r);
+      t.async = 1;
+      t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "zmoea8l93t");
+
+  </script>
+  <% } -%>
   <% if (!NOINDEX) { -%>
   <%- require('@component/mJsonLd.ejs')({
       SITE_URL,

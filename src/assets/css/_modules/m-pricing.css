@@ -72,11 +72,23 @@
 .m-pricing-body {
   padding: 16px;
   background-color: #262626;
+
+  /*
+   * 桌機：價格方案橫跨整張卡片，新生方案、正式方案左右兩欄並排，
+   * 註腳與「看各方案適合誰」跨兩欄放在最下面。
+   * 平板與手機寬度不夠兩欄，維持上下排。
+   */
+  @apply p:grid p:grid-cols-2 p:gap-x-[40px] p:p-[28px];
+
+  .m-pricing-footnote,
+  .m-pricing-link {
+    @apply p:col-span-2;
+  }
 }
 
 .m-pricing-group {
   & + & {
-    @apply m:mt-[22px] pt:mt-[26px];
+    @apply p:mt-0 t:mt-[26px] m:mt-[22px];
   }
 
   /*
@@ -90,6 +102,9 @@
   /* 單堂價可能是四位數加「每堂」，不能被擠到換行 */
   .m-price-list dd {
     white-space: nowrap;
+
+    /* 每堂價跟底下的總價都靠右，不同列的數字右緣才會對齊 */
+    text-align: right;
   }
 }
 
@@ -102,7 +117,14 @@
 
   @apply m:mb-[8px] pt:mb-[10px];
 
+  /* 手機放不下組名＋說明同一行時，說明整段換到下一行，組名不要被折斷 */
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 2px;
+
   b {
+    white-space: nowrap;
+
     /* 組名是標籤不是重點句，不吃全站粗體的藍綠（m-heading.css） */
     color: var(--white);
 
@@ -132,6 +154,64 @@
   vertical-align: 1px;
 
   @apply m:text-[11px] pt:text-[12px];
+}
+
+/*
+ * 目標標題下面的一行說明（見 _data/service.js 的 desc）。
+ * 比附註（m-price-list-term：方案名稱・總價）亮一階，
+ * 讀的順序是：目標 → 說明 → 堂數與總價。
+ */
+.m-pricing-desc {
+  display: block;
+  color: var(--xc7);
+  font-weight: 400;
+  line-height: 1.6;
+
+  @apply mt-[4px] m:text-[12px] pt:text-[13px];
+}
+
+/*
+ * 目標大字前面的方案名稱（16＋1 堂）。
+ * 比目標暗、不加粗：一眼先看到目標，要比堂數時又在同一行找得到。
+ */
+.m-pricing-plan {
+  /*
+   * 做成線框小標籤：用「形狀」跟附註小字分開，不靠顏色或字級。
+   * 換白字會跟分組標題（正式方案）打架，放大又會比「價格方案」收合列搶眼，
+   * 線框剛好跳得出來又不會往上搶層級。
+   * 跟「推薦」（紅底實心）同一個尺寸，一個實心一個線框，不會混在一起。
+   */
+  display: inline-block;
+  margin-right: 10px;
+  padding: 0 6px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  color: rgb(255 255 255 / 80%);
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: nowrap;
+  vertical-align: 1px;
+
+  @apply pt:text-[13px];
+
+  /*
+   * 手機：右邊總價那一欄佔掉不少寬，堂數跟目標擠同一行會把
+   * 「學會自己訓練」折成「學會自己訓／練」。改成堂數自己一行小字放在上面。
+   */
+  @apply m:block m:w-fit m:mb-[6px] m:text-[12px];
+}
+
+/*
+ * 每堂價下面那行總價（只有填了 goal 的列，見 03-courses.ejs）。
+ * 跟左邊附註同一個顏色與字級，靠右對齊在單堂價底下。
+ */
+.m-pricing-total {
+  display: block;
+  margin-top: 4px;
+  color: rgb(255 255 255 / 55%);
+  font-weight: 400;
+  text-align: right;
+
+  @apply m:text-[12px] pt:text-[13px];
 }
 
 /*

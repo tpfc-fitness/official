@@ -10,8 +10,12 @@
   <ul class="p:max-w-[1200px] p:mx-auto p:space-y-[24px] t:space-y-[20px] m:space-y-[48px]">
     <% service.forEach((item, idx) => { -%>
     <%/* 桌機左右交替，平板與手機一律圖在上、文字在下 */%>
-    <li data-aos="fade-up"
-      class="bg-[var(--x15)] overflow-hidden p:flex p:items-stretch<%- idx % 2 === 1 ? ' p:flex-row-reverse' : '' %>">
+    <li data-aos="fade-up" class="bg-[var(--x15)] overflow-hidden">
+      <%/*
+        圖＋說明這一層才是左右並排；價格方案放在這一層外面，
+        橫跨整張卡片寬 —— 放在右欄裡的話一展開右欄變很長，左邊整片空著。
+      */%>
+      <div class="p:flex p:items-stretch<%- idx % 2 === 1 ? ' p:flex-row-reverse' : '' %>">
 
       <%/* 圖片輪播：B 樣式（箭頭 + 分頁數字）並保留橫條分頁 */%>
       <%/*
@@ -107,61 +111,7 @@
           的名稱，價格就與它對齊在同一行。
         */%>
         <% if (item.pricing) { -%>
-        <%/*
-          可收合的價格方案（私人教練課程）。
-
-          用原生 details 的理由跟 faq 頁的手風琴一樣：收合中的價格仍然在
-          HTML 裡，搜尋引擎與 LLM 讀得到。不要改成點了才用 JS 塞內容。
-
-          預設收合 —— 六個方案全攤開，這一項會比團課、自主訓練長一大截，
-          三項並排時版面就歪了。
-        */%>
-        <details class="m-pricing p:mt-[22px] tm:mt-[16px]">
-          <summary class="m-pricing-summary">
-            <span class="font-bold p:text-[15px] tm:text-[14px]"><%= item.pricing.summary %></span>
-            <span class="m-pricing-hint">
-              <%= item.pricing.hint %>
-              <i class="m-pricing-arrow" aria-hidden="true"></i>
-            </span>
-          </summary>
-
-          <div class="m-pricing-body">
-            <% item.pricing.groups.forEach((group) => { -%>
-            <div class="m-pricing-group">
-              <p class="m-pricing-group-title">
-                <b><%= group.title %></b>
-                <span><%= group.note %></span>
-              </p>
-              <dl class="m-price-list">
-                <% group.rows.forEach((row) => { -%>
-                <div>
-                  <dt>
-                    <%= row.name %>
-                    <% if (row.badge) { -%>
-                    <em class="m-pricing-badge"><%= row.badge %></em>
-                    <% } -%>
-                    <%/*
-                      附註以「・」分段，每段各自不斷行 —— 手機上換行時整段一起
-                      掉到下一行，不會把「每堂約」和「1,506」拆在兩行。
-                    */%>
-                    <span
-                      class="m-price-list-term"><% row.term.split('・').forEach((part, partIdx) => { -%><%= partIdx ? '・' : '' %><span
-                        class="inline-block"><%= part %></span><% }); -%></span>
-                  </dt>
-                  <dd>
-                    <span class="m-pricing-unit"><%= row.unit %></span>
-                    <%= row.value %>
-                  </dd>
-                </div>
-                <% }); -%>
-              </dl>
-            </div>
-            <% }); -%>
-
-            <p class="m-pricing-footnote"><%= item.pricing.footnote %></p>
-            <a class="m-pricing-link" href="<%= item.pricing.link.href %>"><%= item.pricing.link.label %> →</a>
-          </div>
-        </details>
+        <%/* 可收合的價格方案不在這一欄，見卡片底部 */%>
         <% } else if (item.prices.length === 1) { -%>
         <dl class="m-price-list p:mt-[22px] tm:mt-[16px]">
           <div>
@@ -187,6 +137,90 @@
         </dl>
         <% } -%>
       </div>
+      </div>
+
+      <% if (item.pricing) { -%>
+      <%/*
+        可收合的價格方案（私人教練課程），橫跨整張卡片寬：
+        桌機新生、正式兩欄並排（m-pricing.css），平板與手機照原本上下排。
+
+        用原生 details 的理由跟 faq 頁的手風琴一樣：收合中的價格仍然在
+        HTML 裡，搜尋引擎與 LLM 讀得到。不要改成點了才用 JS 塞內容。
+
+        預設收合 —— 六個方案全攤開，這一項會比團課、自主訓練長一大截。
+      */%>
+      <div class="p:px-[44px] p:pb-[44px] t:px-[32px] t:pb-[32px] m:px-[20px] m:pb-[20px]">
+          <details class="m-pricing">
+            <summary class="m-pricing-summary">
+              <span class="font-bold p:text-[15px] tm:text-[14px]"><%= item.pricing.summary %></span>
+              <span class="m-pricing-hint">
+                <%= item.pricing.hint %>
+                <i class="m-pricing-arrow" aria-hidden="true"></i>
+              </span>
+            </summary>
+
+            <div class="m-pricing-body">
+              <% item.pricing.groups.forEach((group) => { -%>
+              <div class="m-pricing-group">
+                <p class="m-pricing-group-title">
+                  <b><%= group.title %></b>
+                  <span><%= group.note %></span>
+                </p>
+                <dl class="m-price-list">
+                  <% group.rows.forEach((row) => { -%>
+                  <div>
+                    <%/*
+                      有 goal 的列（見 _data/service.js）：
+                        左：「16＋1 堂」小標＋目標大字 → 一行說明 → 剩下的附註（含贈堂每堂約…）
+                        右：每堂價，下面一行總價
+                      沒有 goal 的列照原本：名稱、附註都在左邊（目前每一列都有 goal）。
+                    */%>
+                    <%
+                      const termParts = row.term.split("・");
+                      const total = row.goal ? termParts.find((part) => /^(總價|兩人合計)/.test(part)) : "";
+                      const leftParts = termParts.filter((part) => part !== total);
+                    -%>
+                    <dt>
+                      <% if (row.goal) { -%>
+                      <span class="m-pricing-plan"><%= row.name %></span><%= row.goal %>
+                      <% } else { -%>
+                      <%= row.name %>
+                      <% } -%>
+                      <% if (row.badge) { -%>
+                      <em class="m-pricing-badge"><%= row.badge %></em>
+                      <% } -%>
+                      <% if (row.desc) { -%>
+                      <span class="m-pricing-desc"><%= row.desc %></span>
+                      <% } -%>
+                      <%/*
+                        附註以「・」分段，每段各自不斷行 —— 手機上換行時整段一起
+                        掉到下一行，不會把「每堂約」和「1,506」拆在兩行。
+                      */%>
+                      <% if (leftParts.length) { -%>
+                      <span
+                        class="m-price-list-term"><% leftParts.forEach((part, partIdx) => { -%><%= partIdx ? "・" : "" %><span
+                          class="inline-block"><%= part %></span><% }); -%></span>
+                      <% } -%>
+                    </dt>
+                    <dd>
+                      <span class="m-pricing-unit"><%= row.unit %></span>
+                      <%= row.value %>
+                      <% if (total) { -%>
+                      <span class="m-pricing-total"><%= total %></span>
+                      <% } -%>
+                    </dd>
+                  </div>
+                  <% }); -%>
+                </dl>
+              </div>
+              <% }); -%>
+
+              <p class="m-pricing-footnote"><%= item.pricing.footnote %></p>
+              <a class="m-pricing-link" href="<%= item.pricing.link.href %>"><%= item.pricing.link.label %> →</a>
+            </div>
+          </details>
+      </div>
+      <% } -%>
     </li>
     <% }); -%>
   </ul>

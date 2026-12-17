@@ -18,7 +18,20 @@ const STORAGE_KEY = 'tpfc-kv-type';
 const pickType = () => {
   const fromUrl = new URLSearchParams(window.location.search).get('type');
 
-  if (fromUrl && VARIANTS[fromUrl]) return fromUrl;
+  /*
+   * 網址指定的也要記下來：感謝頁的轉換事件（kv_type、content_category）
+   * 和 Tally 的隱藏欄位都是讀這個 key。只記隨機挑的那種的話，
+   * 偏偏是帶著 type= 的廣告流量記不到切角。
+   */
+  if (fromUrl && VARIANTS[fromUrl]) {
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, fromUrl);
+    } catch (err) {
+      /* 無痕模式或封鎖儲存時會拋錯，忽略即可 */
+    }
+
+    return fromUrl;
+  }
 
   /* 同一個瀏覽階段裡維持同一個切角 */
   try {

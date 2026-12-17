@@ -11,6 +11,7 @@ import { svgRequire, lazyLoadFun, hdScroll, deviceType } from '_prototype.js';
 import store from '_store.js';
 import { createSlider } from '_slider.js';
 import kvVariant from '_kvVariant.js';
+import tallyFields from '_tallyFields.js';
 import leadformReturn from '_leadformReturn.js';
 
 export default function initReservationPage() {
@@ -19,6 +20,9 @@ export default function initReservationPage() {
 
   /* 在掛載之前換好 KV 標題，載入遮罩還蓋著，不會看到文字跳動 */
   kvVariant();
+
+  /* 來源與 KV 切角帶進表單的隱藏欄位，要等上面選好切角 */
+  tallyFields();
 
   /* 從臉書潛在客戶表單回來的人，表單換成「已收到」（同樣要在掛載前） */
   leadformReturn();

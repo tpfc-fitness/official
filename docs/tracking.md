@@ -3,7 +3,7 @@
 這份文件描述網站目前埋了什麼、廣告後台要怎麼配合、報表怎麼看。
 **改動事件名稱或參數時，請連同這份文件一起改。**
 
-最後更新：2026-12-02
+最後更新：2026-12-17
 
 ---
 
@@ -37,6 +37,23 @@
 
 寫在 `App.ejs` 而不是各頁的 bundle，是因為每一頁都可能是落地頁，
 而且這段要比 bundle 更早跑（使用者秒退時 bundle 還沒載完）。
+
+KV 切角另外存在 `tpfc-kv-type`（`_kvVariant.js`）：網址帶 `type=` 時記那個，
+沒帶時記隨機挑到的那個。
+
+### Tally 隱藏欄位（`src/scripts/_tallyFields.js`）
+
+Tally 的隱藏欄位只讀**表單自己的網址**，嵌在 iframe 裡時讀不到訪客網址上的 utm。
+所以 contact 頁載入時，把上面存的來源接到 iframe 的 `src` 上：
+
+| Tally 隱藏欄位 | 來源 |
+|---|---|
+| `utm_source` `utm_medium` `utm_term` `utm_campaign` `utm_content` | `tpfc-campaign`（落地那一次的網址） |
+| `kv_type` | `tpfc-kv-type` |
+
+- 讀的是落地時存的值，所以從首頁進來、逛幾頁才到 contact 也帶得到
+- 直接打網址、沒帶 utm 進來的人，這幾欄本來就會是空的
+- **欄位名稱要和 Tally 後台一字不差**，那邊改名要連 `_tallyFields.js` 一起改
 
 ### 轉換事件（`src/scripts/thankyou.js`）
 

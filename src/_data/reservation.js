@@ -50,8 +50,8 @@ module.exports = {
     },
     {
       img: require('reservation/inbody_3.jpg'),
-      alt: '3個月內體脂下降10%',
-      text: '6個月體脂下降8%、肌肉量上升1.5公斤',
+      alt: '6個月體脂下降8%',
+      text: '6個月體脂下降8%、肌肉量上升1公斤',
     },
   ],
   bodyShape: [

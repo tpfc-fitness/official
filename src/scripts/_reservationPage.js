@@ -13,6 +13,7 @@ import { createSlider } from '_slider.js';
 import kvVariant from '_kvVariant.js';
 import tallyFields from '_tallyFields.js';
 import leadformReturn from '_leadformReturn.js';
+import lineContact from '_lineContact.js';
 
 export default function initReservationPage() {
   /* 一次載入使用到的 svg */
@@ -26,6 +27,9 @@ export default function initReservationPage() {
 
   /* 從臉書潛在客戶表單回來的人，表單換成「已收到」（同樣要在掛載前） */
   leadformReturn();
+
+  /* 點 LINE 預約送一筆 Meta Contact */
+  lineContact();
 
   window.PetiteVue.createApp({
     store,

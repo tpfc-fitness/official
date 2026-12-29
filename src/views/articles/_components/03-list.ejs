@@ -41,11 +41,13 @@
   </div>
 
   <div class="m-alist-container">
-    <ul id="alist-panel" class="m-alist-grid" role="tabpanel" aria-labelledby="alist-tab-all">
-      <% articles.forEach((article) => { -%>
-      <li class="jAlistItem" data-category="<%= article.category %>">
-        <article class="m-alist-card">
-          <%- require('@component/articleImg.ejs')({
+    <%/* tabpanel 放在外層 div：直接寫在 ul 上會蓋掉清單的語意，報讀軟體就不會唸「清單，共幾項」 */%>
+    <div id="alist-panel" role="tabpanel" aria-labelledby="alist-tab-all">
+      <ul class="m-alist-grid">
+        <% articles.forEach((article) => { -%>
+        <li class="jAlistItem" data-category="<%= article.category %>">
+          <article class="m-alist-card">
+            <%- require('@component/articleImg.ejs')({
             src: article.cover.img,
             alt: article.cover.alt,
             style: {
@@ -53,19 +55,20 @@
               img: 'object-cover object-center'
             }
           }) %>
-          <p class="m-alist-category m-alist-card-category"><%= article.category %></p>
-          <h3 class="m-alist-card-title">
-            <a class="m-alist-card-link" href="<%= base %>article/<%= article.slug %>.html"><%= article.title %></a>
-          </h3>
-          <p class="m-alist-card-lead"><%= article.lead %></p>
-          <p class="m-alist-card-meta">
-            <time datetime="<%= article.updated %>"><%= article.updated.replace(/-/g, '.') %></time>
-            <span>閱讀 <%= article.readingTime %> 分鐘</span>
-          </p>
-        </article>
-      </li>
-      <% }); -%>
-    </ul>
+            <p class="m-alist-category m-alist-card-category"><%= article.category %></p>
+            <h3 class="m-alist-card-title">
+              <a class="m-alist-card-link" href="<%= base %>article/<%= article.slug %>.html"><%= article.title %></a>
+            </h3>
+            <p class="m-alist-card-lead"><%= article.lead %></p>
+            <p class="m-alist-card-meta">
+              <time datetime="<%= article.updated %>"><%= article.updated.replace(/-/g, '.') %></time>
+              <span>閱讀 <%= article.readingTime %> 分鐘</span>
+            </p>
+          </article>
+        </li>
+        <% }); -%>
+      </ul>
+    </div>
 
     <%/*
       分頁器。頁碼按鈕由 script 依目前分類的篇數產生 ——

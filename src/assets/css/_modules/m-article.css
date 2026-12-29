@@ -32,7 +32,7 @@
 
 /* 小標：分類、先說結論、AUTHOR、延伸閱讀共用 */
 .m-article-label {
-  color: var(--xe120);
+  color: var(--xf448);
   font-weight: 800;
   letter-spacing: 0.12em;
 
@@ -47,7 +47,7 @@
 }
 
 .m-article-category {
-  color: var(--xe120);
+  color: var(--xf448);
   font-weight: 800;
   letter-spacing: 0.12em;
 

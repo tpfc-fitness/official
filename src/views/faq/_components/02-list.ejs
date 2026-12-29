@@ -9,6 +9,9 @@
    *
    * 這裡不加 name 屬性（不互斥）：搜尋進來的人常常想比對好幾題，
    * 開一題就關掉上一題會很煩。
+   *
+   * 預設只展開最常被搜尋的幾題（faq.js 裡標 open: true 的）：從 Google 點進來的人
+   * 比較容易找到剛剛看到的那段字；全部展開又太長（Amy 2026-12）。
    */
   const faq = require('_data/faq.js');
   let no = 0;
@@ -24,9 +27,9 @@
         <% group.items.forEach((item) => { no += 1; -%>
         <%/* id 是給別頁連過來用的錨點，script 會依網址的 # 展開這一題 */%>
         <li <%- item.id ? `id="${item.id}" class="m-faq-anchor"` : '' %>>
-          <details>
+          <details <%- item.open ? 'open' : '' %>>
             <summary class="flex items-center p:px-[28px] p:py-[24px] t:px-[22px] t:py-[20px] m:px-[16px] m:py-[16px]">
-              <span class="flex-shrink-0 font-bold text-[13px] tracking-[0.1em] text-[var(--xe120)]">
+              <span class="flex-shrink-0 font-bold text-[13px] tracking-[0.1em] text-[var(--xf448)]">
                 Q<%= String(no).padStart(2, '0') %>
               </span>
               <i class="flex-shrink-0 w-[18px] h-px bg-[rgb(255_255_255_/_35%)] p:mx-[18px] tm:mx-[12px]"></i>

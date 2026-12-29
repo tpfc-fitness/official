@@ -180,6 +180,21 @@ module.exports = {
       chunks: ['legal'],
     },
     {
+      /*
+       * 打錯網址時看到的頁面。檔名必須是 404.html，GitHub Pages 才會自動採用。
+       * 沒有自己的樣式與互動，沿用 legal 那一組 script。
+       */
+      title: '找不到這個頁面',
+      filename: '404.html',
+      view: 'notfound',
+      path: '/404.html',
+      noindex: true,
+      template: 'App.ejs',
+      action: 'notfound',
+      description: '找不到這個頁面，請回到頭等倉運動空間首頁。',
+      chunks: ['legal'],
+    },
+    {
       title: '感謝您的預約!',
       filename: 'thankyou.html',
       view: 'thankyou',

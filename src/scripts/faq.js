@@ -75,6 +75,13 @@ window.PetiteVue.createApp({
       });
       if (deviceType() !== 'p') hdScroll();
 
+      /*
+       * AOS 只在載入時量一次每一塊的觸發位置。有幾題預設展開，收起來後頁面變短，
+       * 後面的類別往上移，觸發位置卻還是舊的 —— 捲到了也不會淡入，整塊空白。
+       * 所以每次展開或收合都重量一次。toggle 事件不會冒泡，要用 capture 才接得到。
+       */
+      document.addEventListener('toggle', () => AOS.refresh(), true);
+
       /* 等 loading 收掉、版面定下來再捲，不然位置會量錯 */
       openFromHash();
     }, 300);

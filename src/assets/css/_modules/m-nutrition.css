@@ -430,7 +430,7 @@ html:has(.m-nutri-dialog[open]) {
 }
 
 .m-nutri-result-title {
-  color: var(--xe120);
+  color: var(--xf448);
   font-weight: 800;
   letter-spacing: 0.08em;
 

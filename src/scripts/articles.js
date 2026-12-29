@@ -41,6 +41,17 @@ const initFeatured = () => {
   const no = document.querySelector('.jFeaturedNo');
   const sync = (info) => {
     no.textContent = String(info.displayIndex).padStart(2, '0');
+
+    /*
+     * 沒輪到的那幾則，標題連結不讓 Tab 鍵停。
+     * tiny-slider 只把外層標成 aria-hidden，裡面的連結仍然選得到，
+     * 用鍵盤的人會停在看不見的地方。滑鼠與手指不受影響。
+     */
+    [...info.slideItems].forEach((slide, idx) => {
+      const link = slide.querySelector('.m-alist-slide-title a');
+      if (idx === info.index) link.removeAttribute('tabindex');
+      else link.tabIndex = -1;
+    });
   };
 
   slider.events.on('indexChanged', sync);

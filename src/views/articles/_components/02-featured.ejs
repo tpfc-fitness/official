@@ -58,14 +58,14 @@
     <div class="m-alist-featured-ctrl jFeaturedCtrl" hidden>
       <div class="m-alist-progress">
         <span class="m-alist-progress-no jFeaturedNo">01</span>
-        <div class="m-alist-progress-bars jFeaturedNav">
+        <div class="m-alist-progress-bars jFeaturedNav" role="group">
           <% featured.forEach((article, idx) => { -%>
           <button type="button" aria-label="第 <%= idx + 1 %> 則推薦"><span></span></button>
           <% }); -%>
         </div>
         <span class="m-alist-progress-total"><%= pad(featured.length) %></span>
       </div>
-      <div class="m-alist-arrows jFeaturedArrows">
+      <div class="m-alist-arrows jFeaturedArrows" role="group">
         <button type="button" class="m-alist-arrow" aria-label="上一則">
           <%- require('@component/svg.ejs')({ svgName: 'arrow', style: { main: 'w-[16px] h-[16px] rotate-180' } }) %>
         </button>

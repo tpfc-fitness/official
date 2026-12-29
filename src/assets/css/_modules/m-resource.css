@@ -208,7 +208,7 @@
 .m-resource-card-more {
   display: inline-flex;
   align-items: center;
-  color: var(--xe120);
+  color: var(--xf448);
   font-weight: 700;
 
   @apply m:mt-[18px] m:text-[15px] pt:mt-[24px] pt:text-[16px];

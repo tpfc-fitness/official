@@ -99,6 +99,8 @@
   <meta property="og:image:width" content="<%= OG_IMAGE.width %>">
   <meta property="og:image:height" content="<%= OG_IMAGE.height %>">
   <meta property="og:site_name" content="<%= TITLENAME %>">
+  <%/* X（Twitter）分享用大圖；標題、描述、圖片會沿用上面的 og */%>
+  <meta name="twitter:card" content="summary_large_image">
   <title><%- TITLE %></title>
   <link rel="shortcut icon" type="image/x-icon" href="<%= ROOT_DIRECTORY %>static/img/favicon.ico">
   <link rel="canonical" href="<%= PAGE_URL %>">

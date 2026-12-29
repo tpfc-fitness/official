@@ -32,8 +32,8 @@ class SeoAssetsPlugin {
 
   /*
    * 要進 sitemap 的頁面：{ url, lastmod }。
-   * lastmod 只有文章類的頁面有（來自文章的 updated）；其他頁沒有可靠的日期，
-   * 就不給 —— 給一個每次 build 都變的日期，搜尋引擎會學到「這個欄位不可信」。
+   * lastmod：文章與資源頁來自各自的 updated，其他頁手動寫在 htmlPage/index.js。
+   * 不要改成 build 當天的日期 —— 每次 build 都變，搜尋引擎會學到「這個欄位不可信」。
    */
   get entries() {
     return this.pages

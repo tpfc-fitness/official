@@ -44,6 +44,11 @@ const resourcePages = resources.map((resource) => ({
   chunks: [resource.slug],
 }));
 
+/*
+ * 各頁的 lastmod（YYYY-MM-DD）會寫進 sitemap，是「內容最後一次修改」的日期。
+ * 改了頁面上的文字、價格、問答時一起更新；只調樣式或排版不用改。
+ * ⚠️ 要填真的日期，不要每次都填今天 —— 日期對不上內容，Google 會不再採信。
+ */
 module.exports = {
   HtmlWebpackPlugin: [
     {
@@ -63,6 +68,7 @@ module.exports = {
       filename: 'index.html',
       view: 'home',
       path: '/',
+      lastmod: '2026-10-21',
       template: 'App.ejs',
       action: 'index',
       description:
@@ -74,6 +80,7 @@ module.exports = {
       filename: 'about.html',
       view: 'about',
       path: '/about.html',
+      lastmod: '2026-12-02',
       template: 'App.ejs',
       action: 'about',
       description:
@@ -90,6 +97,7 @@ module.exports = {
       filename: 'service.html',
       view: 'service',
       path: '/service.html',
+      lastmod: '2026-12-02',
       template: 'App.ejs',
       action: 'service',
       description:
@@ -101,6 +109,7 @@ module.exports = {
       filename: 'careers.html',
       view: 'careers',
       path: '/careers.html',
+      lastmod: '2026-09-08',
       template: 'App.ejs',
       action: 'careers',
       description:
@@ -113,6 +122,7 @@ module.exports = {
       filename: 'ourteam.html',
       view: 'ourteam',
       path: '/ourteam.html',
+      lastmod: '2026-12-02',
       template: 'App.ejs',
       action: 'ourteam',
       description:
@@ -124,6 +134,7 @@ module.exports = {
       filename: 'contact.html',
       view: 'contact',
       path: '/contact.html',
+      lastmod: '2026-12-17',
       template: 'App.ejs',
       action: 'contact',
       description:
@@ -136,6 +147,7 @@ module.exports = {
       filename: 'information.html',
       view: 'information',
       path: '/information.html',
+      lastmod: '2026-12-02',
       template: 'App.ejs',
       action: 'information',
       description:
@@ -147,6 +159,7 @@ module.exports = {
       filename: 'faq.html',
       view: 'faq',
       path: '/faq.html',
+      lastmod: '2026-12-29',
       template: 'App.ejs',
       action: 'faq',
       description:
@@ -162,6 +175,7 @@ module.exports = {
       filename: 'privacy.html',
       view: 'privacy',
       path: '/privacy.html',
+      lastmod: '2026-12-02',
       template: 'App.ejs',
       action: 'privacy',
       description:
@@ -173,6 +187,7 @@ module.exports = {
       filename: 'terms.html',
       view: 'terms',
       path: '/terms.html',
+      lastmod: '2026-11-20',
       template: 'App.ejs',
       action: 'terms',
       description:
